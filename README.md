@@ -5,6 +5,12 @@ desktop, per display, with playlists, schedules and battery-aware playback.
 
 **Version 0.5.0** · macOS 26+ · Apple silicon
 
+## Install
+Download `Wlprz-<version>.zip` from [Releases](https://github.com/todddube/Wlprz/releases/latest),
+unzip it and move **Wlprz.app** to Applications. The app is signed with a Developer ID. If
+macOS says it can't verify the developer, open **System Settings → Privacy & Security**
+and click **Open Anyway** (you only need to do this once).
+
 ## Using it
 Wlprz is a menu bar app: look for its icon in the menu bar (no Dock icon by default).
 From there you get Pause, Next, each display's wallpaper, the Library, Settings and About.
@@ -59,6 +65,7 @@ make run     # build and launch
 make icon    # redraw the app icon
 make version              # print version and build
 make set-version V=0.5.1   # change the version (project.yml is the single source)
+make dist NOTARY_PROFILE=<profile>   # signed + notarized build/Wlprz-<version>.zip
 ```
 
 The version lives only in `project.yml` (`MARKETING_VERSION`); the build number is the

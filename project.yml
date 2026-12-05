@@ -72,9 +72,14 @@ targets:
           CODE_SIGN_STYLE: Manual
           CODE_SIGN_IDENTITY: "-"
           DEVELOPMENT_TEAM: ""
+        # Developer ID for distribution. The team is passed in by `make dist` (read from
+        # the keychain), so no team ID is committed.
         Release:
-          CODE_SIGN_STYLE: Automatic
+          CODE_SIGN_STYLE: Manual
           CODE_SIGN_IDENTITY: "Developer ID Application"
+          OTHER_CODE_SIGN_FLAGS: "--timestamp"
+          # Never inject get-task-allow (notarization rejects it), whatever the build action.
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
 
   WlprzTests:
     type: bundle.unit-test
